@@ -1,0 +1,264 @@
+
+:root {
+    --bg: #090713;
+    --bg-soft: #151025;
+    --panel: rgba(31, 22, 53, 0.74);
+    --panel-solid: #211735;
+    --blue: #0F52BA;
+    --cyan: #c58bff;
+    --text: #fbf7ff;
+    --muted: #c0b4d2;
+    --line: rgba(153, 50, 204, 0.30);
+    --glow: 0 0 32px rgba(15, 82, 186, 0.20), 0 0 42px rgba(153, 50, 204, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(15, 82, 186, .24), transparent 28%),
+        radial-gradient(circle at 88% 35%, rgba(153, 50, 204, .18), transparent 25%),
+        var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.container { width: min(1160px, 91%); margin: 0 auto; }
+
+/* 2. GLASS NAVIGATION */
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    width: min(1220px, 94%);
+    margin: 12px auto 0;
+    background: rgba(19, 13, 34, .78);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 13px 22px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+.logo-box {
+    display: grid; place-items: center; width: 47px; height: 47px;
+    border-radius: 13px; color: white; font-size: 21px; font-weight: 900;
+    background: linear-gradient(135deg, #0F52BA, #9932cc);
+    box-shadow: 0 0 24px rgba(40, 123, 255, .42);
+}
+.logo h2 { font-size: 19px; letter-spacing: 1.5px; line-height: 1.2; }
+.logo small { color: #b9a5d6; font-size: 9px; letter-spacing: 2.2px; }
+nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+nav a { text-decoration: none; color: #c4d5e9; font-size: 13px; font-weight: 650; padding: 9px 13px; border-radius: 9px; transition: .25s ease; }
+nav a:hover, nav a.active { color: white; background: linear-gradient(120deg, rgba(15,82,186,.25), rgba(153,50,204,.13)); box-shadow: inset 0 0 0 1px rgba(192,132,252,.32); }
+
+/* 3. HOME HERO */
+.hero { padding: 78px 0 66px; overflow: hidden; }
+.hero-content { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 58px; }
+.eyebrow { display: inline-block; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.hero h1 { max-width: 650px; margin: 17px 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.08; letter-spacing: -2px; }
+.gradient-text { color: var(--cyan); background: linear-gradient(90deg, #0F52BA, #9932cc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { max-width: 570px; color: var(--muted); font-size: 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+.hero-visual { position: relative; }
+.hero-visual::before { content: ""; position: absolute; inset: 12% 8%; background: rgba(15, 82, 186, .28); filter: blur(65px); border-radius: 50%; }
+.hero img { position: relative; width: 100%; height: 390px; object-fit: cover; border-radius: 28px; border: 1px solid rgba(210,180,255,.42); box-shadow: 0 25px 65px rgba(0,0,0,.42), 0 0 35px rgba(15,82,186,.24); transform: perspective(900px) rotateY(-5deg); transition: .45s ease; }
+.hero img:hover { transform: perspective(900px) rotateY(0) translateY(-7px); }
+
+/* 4. BUTTONS */
+.btn { display: inline-block; border: 1px solid transparent; border-radius: 11px; padding: 12px 21px; color: white; text-decoration: none; font-size: 13px; font-weight: 750; cursor: pointer; background: linear-gradient(110deg, #0F52BA, #9932cc); box-shadow: 0 8px 24px rgba(15,82,186,.28); transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15,82,186,.42); filter: brightness(1.12); }
+.btn-outline { background: rgba(12, 34, 55, .55); border-color: rgba(76, 177, 238, .42); box-shadow: none; }
+.btn-outline:hover { background: rgba(15,82,186,.18); }
+
+/* 5. SECTIONS AND PAGE BANNERS */
+.section { padding: 65px 0; }
+.section-title { text-align: center; margin-bottom: 36px; }
+.section-title h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.7px; margin-bottom: 5px; }
+.section-title p, .page-banner p { color: var(--muted); font-size: 14px; }
+.section-title h2::after { content: ""; display: block; width: 55px; height: 3px; margin: 12px auto 0; border-radius: 5px; background: linear-gradient(90deg, #0F52BA, #9932cc); }
+.page-banner { padding: 58px 0 48px; margin-top: 15px; background: linear-gradient(110deg, rgba(15, 82, 186, .34), rgba(153, 50, 204, .32)); border-top: 1px solid rgba(192,132,252,.16); border-bottom: 1px solid rgba(192,132,252,.16); }
+.page-banner h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.2; margin-bottom: 8px; }
+
+/* 6. FLOATING PRODUCT CARDS */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; perspective: 1100px; }
+.card { position: relative; overflow: hidden; background: linear-gradient(145deg, rgba(18, 35, 72, .92), rgba(35, 13, 49, .96)); border: 1px solid var(--line); border-radius: 19px; box-shadow: 0 14px 35px rgba(0,0,0,.2); transform-style: preserve-3d; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.card::before { content: ""; position: absolute; z-index: 1; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(100deg, transparent, rgba(153,50,204,.11), transparent); transform: skewX(-18deg); transition: left .65s ease; pointer-events: none; }
+.card:hover { transform: translateY(-10px) rotateX(2deg); border-color: rgba(153,50,204,.55); box-shadow: 0 23px 48px rgba(0,0,0,.34), 0 0 25px rgba(15,82,186,.18); }
+.card:hover::before { left: 150%; }
+.card img { width: 100%; height: 235px; object-fit: cover; background: #10243b; transition: transform .5s ease; }
+.card:hover img { transform: scale(1.055); }
+.card-content { position: relative; z-index: 2; padding: 21px; }
+.card h3 { font-size: 20px; margin: 7px 0 5px; }
+.specs { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 10px 0; }
+.price { color: var(--cyan); font-size: 25px; font-weight: 850; margin-top: 12px; text-shadow: 0 0 17px rgba(153,50,204,.22); }
+.old-price { color: #8294aa; font-size: 14px; font-weight: 500; text-decoration: line-through; margin-left: 7px; }
+.tag { display: inline-block; color: #eadbff; background: rgba(15,82,186,.16); border: 1px solid rgba(153,50,204,.28); border-radius: 30px; padding: 4px 11px; font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+.discount-tag { color: #ffb6c4; background: rgba(231,66,150,.13); border-color: rgba(255,145,190,.28); }
+
+/* 7. ABOUT AND CONTACT PANELS */
+.about-box, .contact-box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 34px; backdrop-filter: blur(14px); box-shadow: var(--glow); }
+.about-box h2, .contact-box h2 { font-size: 24px; margin: 0 0 13px; }
+.about-box p { color: var(--muted); margin-bottom: 16px; }
+.features { list-style: none; margin: 10px 0 28px; }
+.features li { color: #c2d3e7; padding: 8px 8px 8px 28px; border-bottom: 1px solid rgba(153,50,204,.12); position: relative; }
+.features li::before { content: "✦"; color: var(--cyan); position: absolute; left: 5px; }
+.contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; align-items: start; }
+.contact-info { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.contact-info h3 { color: var(--cyan); font-size: 13px; margin-bottom: 3px; }
+.contact-info p { color: var(--muted); overflow-wrap: anywhere; }
+label { display: block; color: #d8e8f8; font-size: 13px; font-weight: 700; margin: 14px 0 6px; }
+input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid rgba(153,50,204,.25); border-radius: 10px; background: rgba(10, 7, 20, .72); color: var(--text); font: inherit; font-size: 13px; outline: none; transition: .25s ease; }
+input::placeholder, textarea::placeholder { color: #7188a2; }
+input:focus, textarea:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(153,50,204,.12); }
+select option { background: #10243b; color: white; }
+textarea { min-height: 125px; resize: vertical; }
+form .btn { margin-top: 17px; }
+
+/* 8. NOTICES */
+.notice { margin-top: 28px; padding: 15px 18px; border: 1px solid rgba(255,196,92,.25); border-left: 4px solid #ffc45c; border-radius: 10px; background: rgba(255,196,92,.07); color: #e8d2a6; font-size: 13px; }
+
+/* 9. FUTURISTIC FOOTER */
+footer { margin-top: 35px; padding: 34px 0; background: rgba(10, 7, 19, .90); border-top: 1px solid rgba(153,50,204,.34); box-shadow: 0 -8px 35px rgba(15,82,186,.10); }
+.footer-content { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-brand { font-size: 17px; letter-spacing: 1px; }
+.footer-brand span { color: var(--cyan); }
+footer p { color: #8299b2; font-size: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
+.footer-links a { color: #9db3cb; font-size: 12px; text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--cyan); }
+
+/* 10. SMALL DETAILS */
+::selection { background: var(--blue); color: white; }
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #090713; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#0F52BA, #9932cc); border-radius: 10px; }
+
+/* 11. TABLET RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .navbar { flex-direction: column; }
+    nav { justify-content: center; }
+    .hero-content { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .hero img { height: 310px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-layout { grid-template-columns: 1fr; }
+}
+
+/* 12. MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    header { top: 5px; width: 96%; margin-top: 5px; }
+    .navbar { padding: 12px; gap: 12px; }
+    nav { gap: 3px; }
+    nav a { padding: 8px 9px; font-size: 11px; }
+    .logo h2 { font-size: 17px; }
+    .hero { padding: 52px 0 35px; }
+    .hero-content { grid-template-columns: 1fr; gap: 30px; }
+    .hero h1 { font-size: 42px; letter-spacing: -1.4px; }
+    .hero img { height: 250px; transform: none; }
+    .section { padding: 46px 0; }
+    .cards { grid-template-columns: 1fr; gap: 19px; }
+    .card img { height: 245px; }
+    .page-banner { padding: 43px 0 35px; }
+    .about-box, .contact-box { padding: 22px; }
+    .footer-content { flex-direction: column; align-items: flex-start; }
+}
+
+/* Respect users who prefer less animation. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+/* 13. BLUE-PURPLE AMBIENT LIGHT + ROUND TEAL RAIN (CSS ONLY)
+   Tiny circular droplets fall behind the content, colored #004c54. */
+body {
+    background:
+        radial-gradient(ellipse at 14% 12%, rgba(15, 82, 186, .24), transparent 32%),
+        radial-gradient(ellipse at 88% 38%, rgba(153, 50, 204, .19), transparent 30%),
+        radial-gradient(ellipse at 50% 100%, rgba(15, 82, 186, .13), transparent 42%),
+        var(--bg);
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat;
+}
+
+/* Round droplets: different diameters and opacity create a soft rain depth. */
+body::before {
+    opacity: .78;
+    background-image:
+        radial-gradient(circle 2px at 18px 28px, #004c54 98%, transparent 100%),
+        radial-gradient(circle 3px at 93px 116px, rgba(0, 76, 84, .88) 98%, transparent 100%),
+        radial-gradient(circle 2px at 171px 64px, #004c54 98%, transparent 100%),
+        radial-gradient(circle 3px at 246px 190px, rgba(0, 76, 84, .76) 98%, transparent 100%),
+        radial-gradient(circle 2px at 302px 42px, rgba(0, 76, 84, .92) 98%, transparent 100%),
+        radial-gradient(circle 2px at 355px 148px, rgba(0, 76, 84, .82) 98%, transparent 100%);
+    background-size: 390px 310px;
+    animation: round-rain-fall 17s linear infinite;
+}
+
+/* A second layer uses smaller, slower droplets for a more natural effect. */
+body::after {
+    opacity: .52;
+    background-image:
+        radial-gradient(circle 2px at 44px 82px, rgba(0, 76, 84, .88) 98%, transparent 100%),
+        radial-gradient(circle 3px at 136px 202px, rgba(0, 76, 84, .72) 98%, transparent 100%),
+        radial-gradient(circle 2px at 218px 34px, #004c54 98%, transparent 100%),
+        radial-gradient(circle 2px at 324px 132px, rgba(0, 76, 84, .80) 98%, transparent 100%);
+    background-size: 430px 310px;
+    animation: round-rain-fall 26s linear infinite reverse;
+}
+
+@keyframes round-rain-fall {
+    from { background-position: 0 -310px; }
+    to   { background-position: 0 0; }
+}
+
+/* Extra purple depth behind the main hero image. */
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    right: -22px;
+    bottom: -24px;
+    border: 1px solid rgba(153, 50, 204, .30);
+    border-radius: 28px;
+    transform: rotate(16deg);
+    box-shadow: 0 0 35px rgba(15, 82, 186, .16);
+    pointer-events: none;
+}
+
+/* Keyboard users get a clear focus indicator. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #e2c8ff;
+    outline-offset: 4px;
+}
+
+/* Keep the visual atmosphere gentle on small screens. */
+@media (max-width: 600px) {
+    body::before { opacity: .34; }
+    body::after { opacity: .18; }
+    .hero-visual::after { width: 95px; height: 95px; right: -8px; bottom: -12px; }
+}
+
+/* Accessibility: stop the falling sparks when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after { animation: none !important; }
+}
